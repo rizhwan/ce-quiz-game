@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#f5ede0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Quizzy — Play with friends</title>
+  <meta name="description" content="Multiplayer quiz game. No sign-up. Share a room code and play instantly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══ HOME ══════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-home">
+
+    <!-- Top bar -->
+    <div class="home-topbar">
+      <div class="home-brand">
+        <span class="logo-emoji">🧠</span>
+        <strong class="logo-text">Quizzy</strong>
+        <span class="logo-sparkle">✨</span>
+      </div>
+      <button class="home-mute-btn" id="mute-btn" onclick="Sound.toggleMute()" title="Toggle sound">🔊</button>
+    </div>
+
+    <!-- Hero -->
+    <div class="home-hero">
+      <h1 class="home-title">Play quizzes<br>with friends</h1>
+      <p class="home-sub">Real‑time multiplayer · No sign‑up needed · Free</p>
+    </div>
+
+    <!-- Primary actions -->
+    <div class="home-actions">
+      <button class="btn-create-hero" id="btn-create">
+        <span class="btn-hero-icon">🚀</span>
+        <span class="btn-hero-text">
+          <span class="btn-hero-title">Create a Game</span>
+          <span class="btn-hero-sub">Host a room for your friends</span>
+        </span>
+        <span class="btn-hero-arrow">›</span>
+      </button>
+
+      <button class="btn-join-hero" id="btn-join">
+        <span class="btn-hero-icon">🔗</span>
+        <span class="btn-hero-text">
+          <span class="btn-hero-title">Join with Code</span>
+          <span class="btn-hero-sub">Enter a room code to play</span>
+        </span>
+        <span class="btn-hero-arrow">›</span>
+      </button>
+    </div>
+
+    <!-- Categories strip -->
+    <div class="home-cats-section">
+      <p class="home-cats-label">CATEGORIES</p>
+      <div class="category-preview" id="category-preview"></div>
+    </div>
+
+    <!-- Footer -->
+    <div class="home-footer">
+      <button class="home-quizzes-btn" id="btn-my-quizzes">📝 My Quizzes</button>
+      <span class="home-footer-sep">·</span>
+      <a href="https://rizhwan.app" class="home-footer-link">RizLab</a>
+    </div>
+
+  </div>
+
+  <!-- ══ CREATE ════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-create">
+    <div class="screen-header">
+      <button class="btn-icon" id="create-back">←</button>
+      <h2>New Game</h2>
+    </div>
+
+    <div>
+      <label>Choose a Category</label>
+      <div class="category-grid" id="category-grid"></div>
+    </div>
+
+    <div class="options-row">
+      <div class="form-group" style="margin:0">
+        <label>Questions</label>
+        <select class="input" id="q-count">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin:0">
+        <label>Seconds per Q</label>
+        <select class="input" id="q-time">
+          <option value="10">10s</option>
+          <option value="15" selected>15s</option>
+          <option value="20">20s</option>
+          <option value="30">30s</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full sticky-cta" id="create-start">
+      ✅ Set Up Room
+    </button>
+  </div>
+
+  <!-- ══ JOIN ══════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-join">
+    <div class="screen-header">
+      <button class="btn-icon" id="join-back">←</button>
+      <h2>Join Game</h2>
+    </div>
+
+    <div style="text-align:center">
+      <p style="font-size:3rem;margin-bottom:1rem">🎲</p>
+      <p class="join-hint" style="margin-bottom:1.5rem">Enter the room code shared by the host</p>
+    </div>
+
+    <div class="form-group">
+      <label>Room Code</label>
+      <input class="input code-input" id="join-code" maxlength="6"
+        placeholder="XXXXX" autocomplete="off" autocorrect="off" autocapitalize="characters"
+        oninput="this.value=this.value.toUpperCase()">
+    </div>
+
+    <button class="btn btn-primary btn-full" id="join-btn">Join Room →</button>
+  </div>
+
+  <!-- ══ NAME ══════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-name">
+    <div class="screen-header">
+      <button class="btn-icon" id="name-back">←</button>
+      <h2>Your Profile</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Your Name</label>
+      <input class="input" id="name-input" maxlength="20"
+        placeholder="Enter your name..." autocorrect="off">
+    </div>
+
+    <div class="form-group">
+      <label>Pick an Avatar</label>
+      <div class="emoji-picker" id="emoji-picker"></div>
+    </div>
+
+    <button class="btn btn-primary btn-full sticky-cta" id="name-confirm">
+      Let's Go! 🚀
+    </button>
+  </div>
+
+  <!-- ══ LOBBY ══════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-lobby">
+    <div class="screen-header">
+      <button class="btn-icon" id="lobby-back">←</button>
+      <h2 id="lobby-title">Your Room</h2>
+      <span class="conn-status" id="conn-status">🟡 Connecting</span>
+    </div>
+
+    <div class="room-code-display">
+      <div class="room-code-label">Room Code</div>
+      <div class="room-code-value" id="lobby-code">-----</div>
+      <div class="room-code-hint">Share this with your friends</div>
+      <div class="share-btn">
+        <button class="btn btn-sm btn-outline" id="copy-code-btn">📋 Copy</button>
+        <button class="btn btn-sm btn-outline" id="share-code-btn">📤 Share</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="players-header">
+        <h3>Players</h3>
+        <span class="player-count-badge" id="player-count">0</span>
+      </div>
+      <div class="players-list" id="players-list">
+        <p class="lobby-waiting">Waiting for players to join...</p>
+      </div>
+    </div>
+
+    <div id="lobby-scores-waiting" class="hidden" style="text-align:center;color:var(--muted);font-size:0.9rem">
+      Waiting for host...
+    </div>
+
+    <button class="btn btn-success btn-full hidden" id="lobby-start-btn">
+      🎮 Start Game
+    </button>
+  </div>
+
+  <!-- ══ GAME ═══════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-game">
+
+    <!-- Countdown overlay -->
+    <div class="countdown-overlay hidden" id="countdown-overlay">
+      <div class="countdown-number" id="countdown-number">3</div>
+      <div class="countdown-label">Get ready!</div>
+    </div>
+
+    <!-- Waiting overlay (for players between questions) -->
+    <div class="waiting-overlay hidden" id="waiting-overlay">
+      <div class="waiting-spinner"></div>
+      <p style="color:var(--muted)">Waiting for next question...</p>
+    </div>
+
+    <div class="game-header">
+      <span class="game-progress" id="question-progress">Q1 / 10</span>
+      <div class="timer-wrap">
+        <svg class="timer-svg" viewBox="0 0 52 52">
+          <circle class="timer-track" cx="26" cy="26" r="22"/>
+          <circle class="timer-bar" id="timer-bar" cx="26" cy="26" r="22"/>
+        </svg>
+        <div class="timer-text" id="timer-text">15</div>
+      </div>
+      <span class="game-score" id="my-score-display">⭐ 0</span>
+      <button class="btn-icon" id="mute-btn" onclick="Sound.toggleMute()" title="Toggle sound">🔊</button>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+    </div>
+
+    <div class="question-area" style="max-width:640px;margin:0 auto;width:100%">
+      <p class="question-text" id="question-text"></p>
+    </div>
+
+    <div class="answers-grid" id="answers-grid"></div>
+
+    <div class="player-answers-bar hidden" id="player-answers-bar"></div>
+  </div>
+
+  <!-- ══ SCORES ════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-scores">
+    <div class="scores-header">
+      <h2>Leaderboard</h2>
+    </div>
+    <div id="score-change" class="score-change"></div>
+    <div class="leaderboard" id="leaderboard"></div>
+    <div id="scores-waiting" style="text-align:center;color:var(--muted);font-size:0.9rem;padding:0.5rem" class="hidden">
+      Waiting for host...
+    </div>
+    <button class="btn btn-primary btn-full scores-next-sticky" id="scores-next-btn">
+      ➡️ Next Question
+    </button>
+  </div>
+
+  <!-- ══ END ═══════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-end">
+    <div class="winner-trophy" id="winner-trophy">🏆</div>
+    <div>
+      <div class="winner-name" id="winner-name">Champion!</div>
+      <div class="winner-sub" id="winner-sub"></div>
+    </div>
+    <div class="leaderboard final-lb" id="final-leaderboard" style="width:100%"></div>
+    <button class="btn btn-primary btn-full" id="play-again-btn">🏠 Back to Home</button>
+  </div>
+
+  <!-- ══ BUILDER ════════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-builder">
+    <div class="screen-header">
+      <button class="btn-icon" id="builder-back">←</button>
+      <h2>My Quizzes</h2>
+    </div>
+    <div class="my-quizzes" id="my-quizzes"></div>
+    <button class="btn btn-primary btn-full" id="new-quiz-btn" style="margin-top:auto">
+      + Create New Quiz
+    </button>
+  </div>
+
+  <!-- ══ EDIT QUIZ ═══════════════════════════════════════════════════════ -->
+  <div class="screen" id="screen-edit-quiz">
+    <div class="screen-header">
+      <button class="btn-icon" id="edit-quiz-back">←</button>
+      <h2>Edit Quiz</h2>
+      <button class="btn btn-sm btn-primary" id="save-quiz-btn">Save</button>
+    </div>
+
+    <div class="form-group">
+      <label>Quiz Name</label>
+      <input class="input" id="quiz-name-input" placeholder="My Awesome Quiz" maxlength="50">
+    </div>
+
+    <div id="question-editors"></div>
+
+    <button class="btn btn-outline btn-full" id="add-question-btn">+ Add Question</button>
+  </div>
+
+</div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas" style="display:none"></canvas>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="/js/questions.js"></script>
+<script src="/js/sound.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
